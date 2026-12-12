@@ -125,6 +125,23 @@ during RL.
 
 ## Key Results
 
+<p align="center"><img src="assets/figures/table1_from_pdf.png" alt="Table 1 from the paper (original PDF)" width="100%"></p>
+
+*Table 1 from the paper (original PDF): main results on ALFWorld, Search-QA and WebShop for Qwen3-1.7B and Qwen3-4B-Instruct-2507.*
+
+ALFWorld results are reproducible in this repository
+([baselines and ablations](#baselines-and-ablations)); WebShop / Search-QA numbers are from
+the paper (environments not included in this release).
+
+FAULT's ALFWorld 91.0 corresponds to **122/134** solved tasks
+(Pick 22/24 · Look 18/18 · Clean 29/31 · Heat 20/23 · Cool 18/21 · Pick2 15/17).
+The [calibration run](#quick-start) checks this exact split against the released checkpoint.
+
+<details>
+<summary><b>Text version of Table 1 (for copying / search)</b></summary>
+
+<br>
+
 **Table 1 from the paper**: performance on ALFWorld, Search-based QA and WebShop.
 ALFWorld reports success rate (%) by task family and over all 134 unseen tasks (All);
 Search-based QA reports exact-match accuracy (%) by dataset and its unweighted average (Avg);
@@ -146,14 +163,6 @@ value per column within each backbone, as in the paper.
 | SEED | 83.3 | **100.0** | 83.9 | 73.9 | **95.2** | 70.6 | 84.3 | 48.7 | 63.5 | 47.3 | 43.7 | 43.6 | 20.1 | 44.0 | 44.4 | 86.2 | **74.2** |
 | **FAULT (Ours)** | **91.7** | **100.0** | **93.5** | **87.0** | 85.7 | **88.2** | **91.0** | 47.9 | 64.1 | 46.8 | 44.3 | 41.8 | 20.4 | 41.6 | 43.8 | **88.5** | 71.5 |
 
-ALFWorld results are reproducible in this repository
-([baselines and ablations](#baselines-and-ablations)); WebShop / Search-QA numbers are from
-the paper (environments not included in this release).
-
-FAULT's ALFWorld 91.0 corresponds to **122/134** solved tasks
-(Pick 22/24 · Look 18/18 · Clean 29/31 · Heat 20/23 · Cool 18/21 · Pick2 15/17).
-The [calibration run](#quick-start) checks this exact split against the released checkpoint.
-
 <details>
 <summary><b>Table 1, Qwen3-1.7B (full results)</b></summary>
 
@@ -166,6 +175,8 @@ The [calibration run](#quick-start) checks this exact split against the released
 | GiGPO | 58.3 | 27.8 | 29.0 | 65.2 | 38.1 | 29.4 | 41.8 | 39.1 | 56.6 | 44.4 | 33.2 | 29.2 | 11.2 | 23.2 | 33.8 | 78.8 | 49.2 |
 | SEED | **79.2** | **61.1** | 71.0 | 65.2 | 61.9 | **47.1** | 65.7 | 42.3 | 58.5 | 44.8 | 38.4 | **36.9** | **15.4** | **36.0** | **38.9** | 86.8 | **73.4** |
 | **FAULT (Ours)** | 70.8 | 44.4 | **74.2** | **78.3** | **85.7** | **47.1** | **68.7** | **44.6** | **59.7** | **46.5** | **39.8** | 35.4 | 13.7 | 32.8 | **38.9** | **87.5** | 69.5 |
+
+</details>
 
 </details>
 

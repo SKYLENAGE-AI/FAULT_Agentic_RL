@@ -1,0 +1,11 @@
+# everything the stages produce or download stays out of the repository
+# anchored to repo root so framework/verl/models/ source files are NOT ignored
+/runtime/
+/models/
+# created by setup.sh (link to ../../diagnosis)
+framework/agent_system/diagnosis
+# python caches
+__pycache__/
+*.pyc
+# macOS
+.DS_Store

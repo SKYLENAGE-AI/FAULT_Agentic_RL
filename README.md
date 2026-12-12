@@ -11,6 +11,9 @@ Yihua Zhu et al. · arXiv preprint (2026)
 [![arXiv](https://img.shields.io/badge/arXiv-2610.01161-b31b1b.svg)](https://arxiv.org/abs/2610.01161)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![GitHub](https://img.shields.io/badge/GitHub-FAULT__Agentic__RL-181717?logo=github&logoColor=white)](https://github.com/SKYLENAGE-AI/FAULT_Agentic_RL)
+
+[Paper](https://arxiv.org/abs/2610.01161) · [Code](https://github.com/SKYLENAGE-AI/FAULT_Agentic_RL)
 
 <img src="assets/figures/frontpage_hero_fault_v2.svg" alt="FAULT teaser" width="100%">
 
@@ -29,6 +32,7 @@ resumable stages, each a single command.
 [Highlights](#highlights) ·
 [Method](#method) ·
 [Key Results](#key-results) ·
+[Ablations](#ablations-table-2) ·
 [Quick Start](#quick-start) ·
 [Installation](#installation) ·
 [Reproduction Guide](#reproduction-guide)
@@ -54,8 +58,8 @@ resumable stages, each a single command.
 - **Error "prices" are learned online from terminal outcomes.** The penalty budget is capped
   below the reward gap and redistributed inside the episode — the terminal reward remains the
   only ground truth. Policy and diagnoser **co-evolve**, with **zero teacher calls during RL**.
-- **91.0% success on ALFWorld unseen** (122/134 tasks, Qwen3-4B-Instruct-2507), vs 80.6 for the
-  strongest baseline GiGPO (diag-SFT).
+- **91.0% success on ALFWorld unseen** (122/134 tasks, Qwen3-4B-Instruct-2507), vs 84.3 for the
+  strongest baseline, SEED.
 
 ## Method
 
@@ -121,22 +125,69 @@ during RL.
 
 ## Key Results
 
-ALFWorld **unseen** split (134 tasks), Qwen3-4B-Instruct-2507, greedy decoding, each task played
-exactly once (paper Table 1). All rows below are reproducible in this repository
-([baselines and ablations](#baselines-and-ablations)); per-family numbers are shown for FAULT.
+**Table 1 from the paper**: performance on ALFWorld, Search-based QA and WebShop.
+ALFWorld reports success rate (%) by task family and over all 134 unseen tasks (All);
+Search-based QA reports exact-match accuracy (%) by dataset and its unweighted average (Avg);
+WebShop reports mean task score and strict purchase success (%) over 256 episodes.
+Rows marked (diag-SFT) start RL from our Stage 1 cold-start model. Column groups:
+ALFWorld (Pick–All), Search-based QA (NQ–Avg: NQ, TriviaQA, PopQA, HotpotQA,
+2WikiMultiHopQA, MuSiQue, Bamboogle), WebShop (Score, Succ.). Bold marks the highest
+value per column within each backbone, as in the paper.
 
-| Method | Pick | Look | Clean | Heat | Cool | Pick2 | **All** |
-|---|---|---|---|---|---|---|---|
-| **FAULT** | **91.7** | **100.0** | **93.5** | **87.0** | **85.7** | **88.2** | **91.0** |
-| GiGPO (diag-SFT) | – | – | – | – | – | – | 80.6 |
-| GRPO (diag-SFT) | – | – | – | – | – | – | 71.6 |
-| GiGPO | – | – | – | – | – | – | 73.9 |
-| GRPO | – | – | – | – | – | – | 49.3 |
-| Vanilla | – | – | – | – | – | – | 19.4 |
+**Qwen3-4B-Instruct-2507** (the backbone reproduced in this repository):
 
-FAULT's 91.0 corresponds to **122/134** solved tasks
+| Method | Pick | Look | Clean | Heat | Cool | Pick2 | All | NQ | Triv | Pop | Hotp | 2Wk | MuS | Bam | Avg | Score | Succ. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Vanilla | 50.0 | 11.1 | 16.1 | 13.0 | 19.0 | 0.0 | 19.4 | 4.0 | 11.0 | 4.3 | 5.9 | 6.9 | 1.9 | 8.8 | 6.1 | 20.5 | 1.6 |
+| GRPO | 75.0 | 16.7 | 32.3 | 69.6 | 57.1 | 41.2 | 49.3 | 43.7 | 60.6 | 44.8 | 40.7 | 35.0 | 18.7 | 34.4 | 39.7 | 67.8 | 55.1 |
+| GiGPO | 75.0 | 66.7 | 83.9 | 78.3 | 81.0 | 47.1 | 73.9 | 42.6 | 62.3 | 44.6 | 39.6 | 42.0 | 16.9 | 37.6 | 40.8 | 68.5 | 50.4 |
+| GRPO (diag-SFT) | 79.2 | 61.1 | 77.4 | 82.6 | 76.2 | 41.2 | 71.6 | **50.4** | 65.5 | **49.4** | **48.1** | 42.3 | 18.5 | 45.6 | 45.7 | 82.2 | 66.4 |
+| GiGPO (diag-SFT) | 79.2 | **100.0** | 80.6 | 78.3 | 76.2 | 70.6 | 80.6 | 47.6 | **65.6** | 48.8 | 45.7 | **47.0** | **21.7** | **48.8** | **46.5** | 83.5 | 68.0 |
+| SEED | 83.3 | **100.0** | 83.9 | 73.9 | **95.2** | 70.6 | 84.3 | 48.7 | 63.5 | 47.3 | 43.7 | 43.6 | 20.1 | 44.0 | 44.4 | 86.2 | **74.2** |
+| **FAULT (Ours)** | **91.7** | **100.0** | **93.5** | **87.0** | 85.7 | **88.2** | **91.0** | 47.9 | 64.1 | 46.8 | 44.3 | 41.8 | 20.4 | 41.6 | 43.8 | **88.5** | 71.5 |
+
+ALFWorld results are reproducible in this repository
+([baselines and ablations](#baselines-and-ablations)); WebShop / Search-QA numbers are from
+the paper (environments not included in this release).
+
+FAULT's ALFWorld 91.0 corresponds to **122/134** solved tasks
 (Pick 22/24 · Look 18/18 · Clean 29/31 · Heat 20/23 · Cool 18/21 · Pick2 15/17).
 The [calibration run](#quick-start) checks this exact split against the released checkpoint.
+
+<details>
+<summary><b>Table 1, Qwen3-1.7B (full results)</b></summary>
+
+<br>
+
+| Method | Pick | Look | Clean | Heat | Cool | Pick2 | All | NQ | Triv | Pop | Hotp | 2Wk | MuS | Bam | Avg | Score | Succ. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Vanilla | 8.3 | 22.2 | 6.5 | 0.0 | 0.0 | 0.0 | 6.0 | 29.7 | 48.2 | 35.0 | 23.7 | 19.6 | 6.4 | 17.6 | 25.7 | 51.0 | 2.3 |
+| GRPO | 66.7 | 38.9 | 35.5 | 43.5 | 52.4 | 17.6 | 43.3 | 39.3 | 57.1 | 43.3 | 35.7 | 33.9 | 11.7 | 28.0 | 35.6 | 66.5 | 39.1 |
+| GiGPO | 58.3 | 27.8 | 29.0 | 65.2 | 38.1 | 29.4 | 41.8 | 39.1 | 56.6 | 44.4 | 33.2 | 29.2 | 11.2 | 23.2 | 33.8 | 78.8 | 49.2 |
+| SEED | **79.2** | **61.1** | 71.0 | 65.2 | 61.9 | **47.1** | 65.7 | 42.3 | 58.5 | 44.8 | 38.4 | **36.9** | **15.4** | **36.0** | **38.9** | 86.8 | **73.4** |
+| **FAULT (Ours)** | 70.8 | 44.4 | **74.2** | **78.3** | **85.7** | **47.1** | **68.7** | **44.6** | **59.7** | **46.5** | **39.8** | 35.4 | 13.7 | 32.8 | **38.9** | **87.5** | 69.5 |
+
+</details>
+
+<a id="ablations-table-2"></a>
+<details>
+<summary><b>Ablations (Table 2)</b></summary>
+
+<br>
+
+Ablations and design variants on ALFWorld with Qwen3-4B-Instruct-2507: success rate (%) on
+the 134 unseen tasks, evaluated as in Table 1. Bold marks the highest value per column,
+as in the paper. Commands for each variant: [baselines and ablations](#baselines-and-ablations).
+
+| Variant | Pick | Look | Clean | Heat | Cool | Pick2 | All |
+|---|---|---|---|---|---|---|---|
+| FAULT | **91.7** | **100.0** | **93.5** | 87.0 | 85.7 | 88.2 | **91.0** |
+| w/o online pricing | 79.2 | **100.0** | 83.9 | **95.7** | **90.5** | **94.1** | 89.6 |
+| Cosine λ → constant λ | 70.8 | **100.0** | 77.4 | 73.9 | 85.7 | 70.6 | 79.1 |
+| Shared diagnoser → fixed judge | **91.7** | 94.4 | 77.4 | 78.3 | 81.0 | 76.5 | 82.8 |
+| GRPO + diagnostic penalty | 79.2 | **100.0** | 71.0 | 87.0 | 85.7 | 41.2 | 77.6 |
+
+</details>
 
 <details>
 <summary><b>Qualitative analysis: step-level credit and localization (paper Figures 18 and 4)</b></summary>

@@ -1,0 +1,153 @@
+{
+ "version": 0,
+ "level": "l2",
+ "y_mode": "binary",
+ "classes": [
+  "E1/E1.search_state_amnesia",
+  "E7/_other",
+  "E7/E7.omitted_action_after_reasoning",
+  "E2/E2.fabricated_action_history",
+  "E7/E7.nonexecutable_output",
+  "E5/_other",
+  "E1/E1.state_requirement_misread",
+  "E1/E1.command_semantics_misbelief",
+  "E1/E1.action_outcome_misbelief",
+  "E1/E1.non_systematic_search_choice",
+  "E1/E1.unsupported_hazard_avoidance",
+  "E6/_other",
+  "E1/E1.remote_interaction_misbelief",
+  "E3/_other",
+  "E2/E2.absence_as_evidence_inference",
+  "E3/E3.redundant_state_toggle_repeat",
+  "E2/E2.failure_cause_misattribution",
+  "E2/_other",
+  "E1/E1.state_history_loss",
+  "E2/E2.fabricated_possession_claim"
+ ],
+ "fitted_on": {
+  "n_traj": 2880,
+  "n_informative": 792,
+  "n_groups": 99,
+  "min_hits": 10,
+  "top_frac": 0.6,
+  "converged": true,
+  "nit": 4,
+  "fun": 176.7137154984744,
+  "nobs": 792,
+  "exact": true,
+  "beta_T": -8.0,
+  "estimator": "cond_logit_l2_rate"
+ },
+ "beta": {
+  "E1/E1.search_state_amnesia": 0.17827267450251721,
+  "E7/_other": -0.107912654517306,
+  "E7/E7.omitted_action_after_reasoning": 0.30551605524070596,
+  "E2/E2.fabricated_action_history": 0.23983150805203926,
+  "E7/E7.nonexecutable_output": 0.11930405170311441,
+  "E5/_other": 0.10356628242181412,
+  "E1/E1.state_requirement_misread": -0.07592665119563015,
+  "E1/E1.command_semantics_misbelief": -0.0004506543685871524,
+  "E1/E1.action_outcome_misbelief": 0.1907725843308256,
+  "E1/E1.non_systematic_search_choice": 0.1790498082165654,
+  "E1/E1.unsupported_hazard_avoidance": 0.015139231945790546,
+  "E6/_other": -0.0497828574543302,
+  "E1/E1.remote_interaction_misbelief": 0.11670246984305574,
+  "E3/_other": 0.021637568631393607,
+  "E2/E2.absence_as_evidence_inference": -0.004587172600523526,
+  "E3/E3.redundant_state_toggle_repeat": -0.02184183184095385,
+  "E2/E2.failure_cause_misattribution": -0.0671937588405402,
+  "E2/_other": 0.0436958662107232,
+  "E1/E1.state_history_loss": -0.011249434727360974,
+  "E2/E2.fabricated_possession_claim": 0.02628721221823064
+ },
+ "w": {
+  "E1/E1.search_state_amnesia": 0.0,
+  "E7/_other": 1.0,
+  "E7/E7.omitted_action_after_reasoning": 0.0,
+  "E2/E2.fabricated_action_history": 0.0,
+  "E7/E7.nonexecutable_output": 0.0,
+  "E5/_other": 0.0,
+  "E1/E1.state_requirement_misread": 0.6024106340439715,
+  "E1/E1.command_semantics_misbelief": 0.005903473863388696,
+  "E1/E1.action_outcome_misbelief": 0.0,
+  "E1/E1.non_systematic_search_choice": 0.0,
+  "E1/E1.unsupported_hazard_avoidance": 0.0,
+  "E6/_other": 0.31969234039372874,
+  "E1/E1.remote_interaction_misbelief": 0.0,
+  "E3/_other": 0.0,
+  "E2/E2.absence_as_evidence_inference": 0.032321759169152905,
+  "E3/E3.redundant_state_toggle_repeat": 0.11797706732922715,
+  "E2/E2.failure_cause_misattribution": 0.4751070338320444,
+  "E2/_other": 0.0,
+  "E1/E1.state_history_loss": 0.05133653010387587,
+  "E2/E2.fabricated_possession_claim": 0.0
+ },
+ "n": {
+  "E1/E1.search_state_amnesia": 1733,
+  "E7/_other": 841,
+  "E7/E7.omitted_action_after_reasoning": 806,
+  "E2/E2.fabricated_action_history": 767,
+  "E7/E7.nonexecutable_output": 708,
+  "E5/_other": 656,
+  "E1/E1.state_requirement_misread": 643,
+  "E1/E1.command_semantics_misbelief": 601,
+  "E1/E1.action_outcome_misbelief": 509,
+  "E1/E1.non_systematic_search_choice": 488,
+  "E1/E1.unsupported_hazard_avoidance": 402,
+  "E6/_other": 337,
+  "E1/E1.remote_interaction_misbelief": 282,
+  "E3/_other": 262,
+  "E2/E2.absence_as_evidence_inference": 252,
+  "E3/E3.redundant_state_toggle_repeat": 224,
+  "E2/E2.failure_cause_misattribution": 215,
+  "E2/_other": 200,
+  "E1/E1.state_history_loss": 198,
+  "E2/E2.fabricated_possession_claim": 185
+ },
+ "flags": {
+  "E1/E1.search_state_amnesia": [
+   "sign_positive"
+  ],
+  "E7/_other": [],
+  "E7/E7.omitted_action_after_reasoning": [
+   "sign_positive"
+  ],
+  "E2/E2.fabricated_action_history": [
+   "sign_positive"
+  ],
+  "E7/E7.nonexecutable_output": [
+   "sign_positive"
+  ],
+  "E5/_other": [
+   "sign_positive"
+  ],
+  "E1/E1.state_requirement_misread": [],
+  "E1/E1.command_semantics_misbelief": [],
+  "E1/E1.action_outcome_misbelief": [
+   "sign_positive"
+  ],
+  "E1/E1.non_systematic_search_choice": [
+   "sign_positive"
+  ],
+  "E1/E1.unsupported_hazard_avoidance": [
+   "sign_positive"
+  ],
+  "E6/_other": [],
+  "E1/E1.remote_interaction_misbelief": [
+   "sign_positive"
+  ],
+  "E3/_other": [
+   "sign_positive"
+  ],
+  "E2/E2.absence_as_evidence_inference": [],
+  "E3/E3.redundant_state_toggle_repeat": [],
+  "E2/E2.failure_cause_misattribution": [],
+  "E2/_other": [
+   "sign_positive"
+  ],
+  "E1/E1.state_history_loss": [],
+  "E2/E2.fabricated_possession_claim": [
+   "sign_positive"
+  ]
+ }
+}

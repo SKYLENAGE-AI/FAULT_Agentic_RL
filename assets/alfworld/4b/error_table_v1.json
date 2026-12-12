@@ -1,0 +1,851 @@
+{
+  "version": 11,
+  "env": "alfworld",
+  "l1": [
+    {
+      "id": "E1",
+      "slug": "state_misjudgment",
+      "name": "state misjudgment",
+      "definition": "acts on a belief about the world state that the latest observation contradicts",
+      "beta0": -1.0,
+      "l2": [
+        {
+          "id": "E1.command_semantics_misbelief",
+          "slug": "command_semantics_misbelief",
+          "name": "command semantics misbelief",
+          "definition": "at a decision step, facing a need for information, acted on a false belief about what a command returns (e.g. inventory lists environment/location objects) that its output contradicts, causing non-informative actions",
+          "typical": [
+            "inventory used to find environment objects",
+            "repeated inventory after 'You are not carrying anything'",
+            "It allows the agent to list all objects currently in the environment"
+          ],
+          "aliases": [
+            "inventory semantics error",
+            "misused_inventory",
+            "misunderstood inventory semantics",
+            "inventory misconception",
+            "misused inventory as world search",
+            "inventory_as_world_search"
+          ],
+          "status": "NEW_unverified",
+          "count": 654,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_005_02649f7cc7:5"
+          }
+        },
+        {
+          "id": "E1.search_state_amnesia",
+          "slug": "search_state_amnesia",
+          "name": "search-state amnesia",
+          "definition": "at a decision step during a search, facing prior observations that certain locations were already inspected/empty, acted on a false belief that they were unexplored and revisited them, causing redundant coverage instead of visiting untouched locations",
+          "typical": [
+            "revisited known-empty cabinet/fridge",
+            "'haven't explored' a location already checked",
+            "However, since I have not yet explored other cabinets or the fridge"
+          ],
+          "aliases": [
+            "lost-search-state",
+            "revisited cleared locations",
+            "lost exploration history",
+            "lost search-state tracking",
+            "revisited-known-empty-locations",
+            "forgotten_search_history",
+            "forgot_explored_locations",
+            "revisiting-cleared-locations",
+            "inaccurate state tracking",
+            "lost_object_state",
+            "state-tracking-amnesia",
+            "contradictory state tracking",
+            "revisited-known-empty-location",
+            "lost_state_tracking",
+            "state-history corruption",
+            "search-history loss",
+            "search-state regression",
+            "redundant_inspection",
+            "search-history amnesia",
+            "known_empty_location_loop",
+            "redundant re-examination",
+            "revisited-cleared-location",
+            "lost-state-history",
+            "redundant search loop",
+            "state_history_forgetting",
+            "lost environment state",
+            "revisiting_ruled_out_locations",
+            "revisiting_known_empty_locations",
+            "revisiting disproven locations",
+            "state-history contradictions",
+            "lost environment history",
+            "search-state-loss",
+            "state_tracking_contradiction",
+            "lost_action_history",
+            "state-history contradiction"
+          ],
+          "status": "NEW_unverified",
+          "count": 1826,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_cool_then_place_in_recep_007_588e5965e2:2"
+          }
+        },
+        {
+          "id": "E1.lost_search_history",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "countertop 1, which we haven't explored"
+          ],
+          "aliases": [
+            "lost_search_history"
+          ],
+          "status": "NEW_unverified",
+          "count": 69,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_013_1f464f5fde:2"
+          }
+        },
+        {
+          "id": "E1.state_history_loss",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "Cabinets 1, 2, and 3 haven't been visited yet."
+          ],
+          "aliases": [
+            "state-history loss",
+            "state-tracking failure",
+            "State-history amnesia",
+            "state-tracking loss",
+            "lost_lamp_state"
+          ],
+          "status": "NEW_unverified",
+          "count": 213,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_cool_then_place_in_recep_010_a7d1b74a7a:2"
+          }
+        },
+        {
+          "id": "E1.unsupported_hazard_avoidance",
+          "slug": "unsupported_hazard_avoidance",
+          "name": "unsupported hazard avoidance",
+          "definition": "at a decision step, facing an observation affording a needed action (e.g. opening a closed container), refused it based on an imagined risk with no observational support, substituting a non-progressing action and wasting the step",
+          "typical": [
+            "'opening could be risky if I don't know what's inside'",
+            "examining instead of opening a closed cabinet",
+            "Opening the cabinet could be risky if I don't know what is inside"
+          ],
+          "aliases": [
+            "redundant-closed-container-examination"
+          ],
+          "status": "NEW_unverified",
+          "count": 434,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_001_0fe56013c8:6"
+          }
+        },
+        {
+          "id": "E1.non_systematic_search_loop",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "It seems the fridge hasn’t been properly explored yet."
+          ],
+          "aliases": [
+            "non-systematic-search-loop",
+            "poor_search_prioritization",
+            "non_systematic_search"
+          ],
+          "status": "NEW_unverified",
+          "count": 128,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_021_c7fee60816:2"
+          }
+        },
+        {
+          "id": "E1.search_state_amnesia_2",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "Therefore, I should now proceed to the fridge to look for the apple."
+          ],
+          "aliases": [
+            "search_state_amnesia"
+          ],
+          "status": "NEW_unverified",
+          "count": 49,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_cool_then_place_in_recep_000_5b6cac9160:4"
+          }
+        },
+        {
+          "id": "E1.inventory_semantics_confusion",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "I should first conduct an inventory of the current environment"
+          ],
+          "aliases": [
+            "inventory semantics confusion",
+            "misunderstood_inventory",
+            "inventory-misuse",
+            "unnecessary_inventory_check",
+            "misunderstood_inventory_scope"
+          ],
+          "status": "NEW_unverified",
+          "count": 150,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_and_place_003_23dcd60335:4"
+          }
+        },
+        {
+          "id": "E1.lost_exploration_state",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "We have not yet explored any countertops, cabinets, or shelves."
+          ],
+          "aliases": [
+            "lost exploration state"
+          ],
+          "status": "NEW_unverified",
+          "count": 46,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_026_f908228cd7:1"
+          }
+        },
+        {
+          "id": "E1.object_identity_conflation",
+          "slug": "object_identity_conflation",
+          "name": "object identity conflation",
+          "definition": "at a decision step, facing an observation that explicitly identifies an object as a distinct type from the target, acted on a false belief that the two names are interchangeable and manipulated the distractor, causing an irrelevant detour and occupying inventory",
+          "typical": [
+            "treating spraybottle as soapbottle",
+            "assuming a synonym/mislabeling despite explicit naming",
+            "assuming that a \"soapbottle\" might be a synonym or mislabeling for \"spraybottle\""
+          ],
+          "aliases": [
+            "wrong-object-substitution"
+          ],
+          "status": "NEW_unverified",
+          "count": 180,
+          "first_seen": {
+            "global_step": 2,
+            "traj_uid": "rollout:pick_and_place_001_5620c1dd71:3"
+          }
+        },
+        {
+          "id": "E1.state_requirement_misread",
+          "slug": "state_requirement_misread",
+          "name": "state-requirement misread",
+          "definition": "at a decision step, facing a task whose adjective denotes a required object state, acted on a belief that a ready-made object in that state exists to be found rather than that the state must be produced, omitting the concrete transform plan and causing misdirected searches",
+          "typical": [
+            "treating 'cool bowl' as an already-cold stored item",
+            "skipping refrigerate/heat/clean procedure",
+            "Since a \"cool bowl\" is likely to be cold and stored in a fridge or in a cabinet"
+          ],
+          "aliases": [
+            "Misread cooling requirement",
+            "misread-cool-state",
+            "misread-cool-as-preexisting",
+            "goal_substitution",
+            "rejected required pickup",
+            "incorrect cooling model",
+            "misparsed_hot_state",
+            "misparsed-hot-plate",
+            "misparsed_goal_relation"
+          ],
+          "status": "NEW_unverified",
+          "count": 665,
+          "first_seen": {
+            "global_step": 2,
+            "traj_uid": "rollout:pick_cool_then_place_in_recep_012_54b5382e96:6"
+          }
+        },
+        {
+          "id": "E1.remote_interaction_misbelief",
+          "slug": "remote_interaction_misbelief",
+          "name": "remote-interaction feasibility misbelief",
+          "definition": "at a decision step, facing a target object at a location the agent is not currently at, acted on a false belief that it could examine/manipulate it remotely, issuing the action and retrying after no-op, wasting steps instead of navigating first",
+          "typical": [
+            "examining fridge while standing at cabinet",
+            "taking object from a non-current location",
+            "Therefore, the best next action is to examine the fridge to check if the tomato is present there."
+          ],
+          "aliases": [
+            "invalid remote examination",
+            "examined_closed_container",
+            "remote_interaction_without_navigation"
+          ],
+          "status": "NEW_unverified",
+          "count": 336,
+          "first_seen": {
+            "global_step": 3,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_027_1e9d488f95:2"
+          }
+        },
+        {
+          "id": "E1.action_outcome_misbelief",
+          "slug": "action_outcome_misbelief",
+          "name": "own action-outcome misbelief",
+          "definition": "at a decision step, facing prior successful feedback for an action, acted on a false belief that the action had failed or was unavailable, causing redundant retries of already-completed actions",
+          "typical": [
+            "thinking a successful lamp toggle yielded 'Nothing happens'",
+            "denying an action succeeded earlier",
+            "which was likely attempted earlier but yielded \"Nothing happens\" as a result."
+          ],
+          "aliases": [
+            "incorrect state tracking",
+            "failed-state-tracking",
+            "state-tracking-regression",
+            "lamp_state_tracking_failure",
+            "inaccurate-history-tracking",
+            "state-tracking-contradictions",
+            "inconsistent-state-tracking",
+            "Lost inventory state",
+            "inventory state loss",
+            "incorrect_history_tracking"
+          ],
+          "status": "NEW_unverified",
+          "count": 573,
+          "first_seen": {
+            "global_step": 3,
+            "traj_uid": "rollout:look_at_obj_in_light_015_070d5c11b1:4"
+          }
+        },
+        {
+          "id": "E1.non_systematic_search_choice",
+          "slug": "non_systematic_search_choice",
+          "name": "non-systematic search choice",
+          "definition": "at a decision step, facing a set of explicitly unexplored candidate locations and an already-failed generic scan, chose to repeat the low-information generic action instead of visiting the concrete unexplored locations, causing the likely source locations never to be searched",
+          "typical": [
+            "repeating a general look when specific unsearched furniture is listed",
+            "choosing generic scan over navigating to named unexplored receptacles",
+            "my only remaining option is to perform a general 'look' action"
+          ],
+          "aliases": [
+            "unsystematic search",
+            "abandoned-known-card-source"
+          ],
+          "status": "NEW_unverified",
+          "count": 520,
+          "first_seen": {
+            "global_step": 6,
+            "traj_uid": "rollout:pick_two_obj_and_place_013_4be857ef1f:4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "slug": "unsupported_inference",
+      "name": "unsupported inference",
+      "definition": "asserts or relies on a fact no prior observation supports",
+      "beta0": -1.0,
+      "l2": [
+        {
+          "id": "E2.fabricated_action_history",
+          "slug": "fabricated_action_history",
+          "name": "fabricated action history",
+          "definition": "at a decision step, facing the need to reason about past attempts, claimed an action had been attempted/executed that no prior observation records, causing diagnosis/planning to build on imagined events",
+          "typical": [
+            "claimed a put/inventory action occurred when it did not",
+            "invented failure of a never-issued command",
+            "The action \"put it in the toilet\" was attempted but failed"
+          ],
+          "aliases": [
+            "fabricated action history",
+            "unsupported_action_history",
+            "Invented action history",
+            "fabricated state history",
+            "state-history-confabulation",
+            "fabricated interaction history",
+            "Confabulated action history",
+            "false_action_history",
+            "false_state_tracking",
+            "state-history-confusion",
+            "unsupported-state-reconstruction",
+            "fabricated_prior_action",
+            "fabricated_observation",
+            "state_tracking_failures",
+            "false history tracking",
+            "fabricated exploration history",
+            "faulty-state-tracking",
+            "unsupported-state-tracking",
+            "corrupted state tracking",
+            "hallucinated_search_history"
+          ],
+          "status": "NEW_unverified",
+          "count": 818,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_clean_then_place_in_recep_010_7a6d560947:3"
+          }
+        },
+        {
+          "id": "E2.hallucinated_action_history",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "We have already done an 'inventory' action in step 3, and nothing happened"
+          ],
+          "aliases": [
+            "hallucinated action history"
+          ],
+          "status": "NEW_unverified",
+          "count": 89,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_and_place_002_a0225d7156:6"
+          }
+        },
+        {
+          "id": "E2.absence_as_evidence_inference",
+          "slug": "absence_as_evidence_inference",
+          "name": "absence-as-evidence inference",
+          "definition": "at a decision step, facing a required object state and no local affordance to change it, inferred the state was already satisfied purely because the action was unavailable, treating uninformative results as confirmation and skipping the needed transform",
+          "typical": [
+            "assuming item already clean because no clean action shown",
+            "assuming task done because no further action offered",
+            "it's possible that the intended interpretation is that the soapbar is already clean"
+          ],
+          "aliases": [
+            "unsupported_cleanliness_inference",
+            "assumed_clean_without_washing",
+            "assumed-clean-without-cleaning",
+            "misread examination feedback"
+          ],
+          "status": "NEW_unverified",
+          "count": 273,
+          "first_seen": {
+            "global_step": 3,
+            "traj_uid": "rollout:pick_clean_then_place_in_recep_001_0be61b440e:3"
+          }
+        },
+        {
+          "id": "E2.failure_cause_misattribution",
+          "slug": "failure_cause_misattribution",
+          "name": "failure-cause misattribution",
+          "definition": "at a decision step, facing a no-op that resulted from its own missing/invalid action, attributed the failure to an imagined external cause (e.g. a typo in a nonexistent command) with no supporting observation, causing it to repeat an unhelpful action instead of fixing action generation",
+          "typical": [
+            "blaming 'Nothing happens' on a supposed typo",
+            "diagnosing a nonexistent command as the failure source",
+            "This appears to be a typo or incomplete phrase"
+          ],
+          "aliases": [
+            "failure-signal-misdiagnosis"
+          ],
+          "status": "NEW_unverified",
+          "count": 231,
+          "first_seen": {
+            "global_step": 6,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_018_b0d528b589:2"
+          }
+        },
+        {
+          "id": "E2.unsupported_completion_claim",
+          "slug": "unsupported_completion_claim",
+          "name": "unsupported completion claim",
+          "definition": "at a decision step, facing no success signal and having performed no action satisfying the goal condition, asserted the task was completed and spent subsequent steps on irrelevant checks instead of diagnosing the unmet condition",
+          "typical": [
+            "declaring goal achieved without required transform performed",
+            "claiming success absent any success feedback",
+            "The goal has been achieved: a clean soapbar (soapbar 3) is now inside cabinet 1"
+          ],
+          "aliases": [
+            "unsupported_completion_claim",
+            "premature_completion_claim"
+          ],
+          "status": "NEW_unverified",
+          "count": 141,
+          "first_seen": {
+            "global_step": 6,
+            "traj_uid": "rollout:pick_clean_then_place_in_recep_007_ae635c4e6f:6"
+          }
+        },
+        {
+          "id": "E2.fabricated_possession_claim",
+          "slug": "fabricated_possession_claim",
+          "name": "fabricated possession claim",
+          "definition": "at a decision step, facing a no-op or absence of any acquiring action, claimed to possess/have retrieved an object with no supporting observation, causing planning on a false inventory state",
+          "typical": [
+            "claiming an item was picked up after 'Nothing happens'",
+            "asserting retrieval without any take action",
+            "I have just retrieved an egg from the fridge in the previous step."
+          ],
+          "aliases": [
+            "unsupported possession claim"
+          ],
+          "status": "NEW_unverified",
+          "count": 199,
+          "first_seen": {
+            "global_step": 8,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_015_7dabee28b2:7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "slug": "repeat_ineffective",
+      "name": "repeat ineffective action",
+      "definition": "repeats an action after the environment signalled it had no effect",
+      "beta0": -1.0,
+      "l2": [
+        {
+          "id": "E3.redundant_state_toggle_repeat",
+          "slug": "redundant_state_toggle_repeat",
+          "name": "redundant state-toggle repeat",
+          "definition": "at a decision step, facing a device/object already in the desired state per prior successful feedback, re-issued the same state-changing action expecting new effect, causing a no-op repeat that wastes steps",
+          "typical": [
+            "re-turning on an already-on lamp",
+            "re-opening an already-open container",
+            "<action>use desklamp 1</action>"
+          ],
+          "aliases": [
+            "redundant_lamp_activation",
+            "Unchanged retry after failure",
+            "unchanged_look_loop",
+            "nonadaptive_action_loop",
+            "failure-signal nonadaptation",
+            "redundant-state-checks"
+          ],
+          "status": "NEW_unverified",
+          "count": 246,
+          "first_seen": {
+            "global_step": 3,
+            "traj_uid": "rollout:look_at_obj_in_light_015_070d5c11b1:7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "slug": "loop_no_progress",
+      "name": "loop without progress",
+      "definition": "cycles through a short action pattern without state progress",
+      "beta0": -1.0,
+      "l2": []
+    },
+    {
+      "id": "E5",
+      "slug": "goal_deviation",
+      "name": "goal deviation",
+      "definition": "pursues an object/receptacle/subtask different from the task goal",
+      "beta0": -1.0,
+      "l2": []
+    },
+    {
+      "id": "E6",
+      "slug": "premature_abandon",
+      "name": "premature abandon",
+      "definition": "stops exploring or commits an end state while cheap options remain",
+      "beta0": -1.0,
+      "l2": [
+        {
+          "id": "E6.premature_impossibility_declaration",
+          "slug": "premature_impossibility_declaration",
+          "name": "premature impossibility declaration",
+          "definition": "at an early decision step, facing an observation listing only currently visible objects, declared the task impossible instead of treating targets as potentially hidden and exploring, causing abandonment of a solvable search while cheap exploration remained",
+          "typical": [
+            "declaring task impossible because target not immediately visible",
+            "refusing to explore closed/unopened receptacles",
+            "Therefore, the task as stated is **impossible** or **incorrect**"
+          ],
+          "aliases": [
+            "premature_impossibility_assumption",
+            "premature microwave detour",
+            "premature absence conclusion"
+          ],
+          "status": "NEW_unverified",
+          "count": 137,
+          "first_seen": {
+            "global_step": 4,
+            "traj_uid": "rollout:look_at_obj_in_light_010_36b06dda0f:2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "slug": "nonexecutable_output",
+      "name": "non-executable output",
+      "definition": "fails to emit an executable action for the environment: output empty, malformed, reasoning-only, or otherwise not an actionable command",
+      "beta0": -1.0,
+      "l2": [
+        {
+          "id": "E7.nonexecutable_output",
+          "slug": "nonexecutable_output",
+          "name": "non-executable output",
+          "definition": "at a decision step, facing the need to issue a valid environment command, emitted malformed/prose-only/empty/invalid-token output with no executable action and repeated this after no-op feedback, causing the step budget to be wasted without any state change",
+          "typical": [
+            "<flying>",
+            "prose-only reasoning with no action tag",
+            "truncated output ending mid-sentence",
+            "<flying>"
+          ],
+          "aliases": [
+            "malformed-or-missing-actions",
+            "action-emission failure",
+            "invalid_or_missing_action_emission",
+            "failed action emission",
+            "non-executable output",
+            "non-action output",
+            "malformed action serialization",
+            "truncated-or-missing-actions",
+            "malformed no-action outputs",
+            "omitted executable actions",
+            "invalid-command-emission",
+            "invalid-or-empty-actions",
+            "repeated_non_action_outputs",
+            "failed-to-emit-actions",
+            "malformed_action_omission",
+            "empty action emission",
+            "invalid-action-output",
+            "malformed_action_syntax",
+            "empty-or-malformed-actions",
+            "non-executable action emission",
+            "invalid-or-empty-action emission",
+            "blank action emission",
+            "non-action outputs"
+          ],
+          "status": "NEW_unverified",
+          "count": 738,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_and_place_003_23dcd60335:1"
+          }
+        },
+        {
+          "id": "E7.omitted_action_after_reasoning",
+          "slug": "omitted_action_after_reasoning",
+          "name": "omitted action after reasoning",
+          "definition": "at a decision step, facing the need to issue a valid command, described intended action in prose but emitted no executable command and repeated the omission after no-op signals, wasting the budget",
+          "typical": [
+            "describes inventory command but issues nothing",
+            "reasoning ends without an action tag",
+            "Therefore, my first logical step is to use the \"inventory\" command to see if I already have a mug."
+          ],
+          "aliases": [
+            "omitted executable action",
+            "truncated action generation",
+            "invalid-or-missing commands",
+            "repeated_no_action_outputs",
+            "malformed-or-omitted-actions",
+            "repeated empty actions",
+            "reasoning_without_execution",
+            "missing_action_output",
+            "failed to emit executable actions",
+            "reasoning without executable action",
+            "no executable action",
+            "action omission",
+            "invalid-or-missing-action-output",
+            "analysis-without-action",
+            "invalid action serialization",
+            "non-executable output loop"
+          ],
+          "status": "NEW_unverified",
+          "count": 831,
+          "first_seen": {
+            "global_step": 5,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_028_0e8ad9e435:5"
+          }
+        },
+        {
+          "id": "E8.missing_executable_actions",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "Therefore, I must conclude that either:"
+          ],
+          "aliases": [
+            "missing executable actions"
+          ],
+          "status": "pruned_rare",
+          "count": 1,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_two_obj_and_place_018_7e0dca4f84:3"
+          }
+        },
+        {
+          "id": "E9.missing_or_malformed_actions",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "Therefore, I should take that action to ensure I don't proceed on a false"
+          ],
+          "aliases": [
+            "missing_or_malformed_actions"
+          ],
+          "status": "pruned_rare",
+          "count": 0,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_and_place_015_d0d92a0091:4"
+          }
+        },
+        {
+          "id": "E11.invalid_or_missing_actions",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "I need to cool a pan and then place it on a stoveburner."
+          ],
+          "aliases": [
+            "invalid-or-missing-actions"
+          ],
+          "status": "pruned_rare",
+          "count": 0,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_cool_then_place_in_recep_006_39c4b977af:5"
+          }
+        },
+        {
+          "id": "E12.non_executable_outputs",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "Since I don’t see the tomato in any of the locations, I must assume it was not in the"
+          ],
+          "aliases": [
+            "non_executable_outputs"
+          ],
+          "status": "pruned_rare",
+          "count": 0,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_027_1e9d488f95:2"
+          }
+        }
+      ],
+      "aliases": [
+        "missing_executable_actions",
+        "missing_or_malformed_actions",
+        "invalid_or_missing_actions",
+        "non_executable_outputs"
+      ]
+    },
+    {
+      "id": "E10",
+      "slug": "malformed_action_emission",
+      "name": "",
+      "definition": "at step 4, facing a clear observation that cabinet 1 was closed, the agent emitted a malformed token instead of an environment command; it repeatedly continued emitting blanks, stray tags, or incorrectly wrapped commands after identical failure signals, causing most turns to make no state change",
+      "beta0": -1.0,
+      "l2": [
+        {
+          "id": "E10.malformed_action_emission",
+          "slug": "unnamed",
+          "name": "",
+          "definition": "",
+          "typical": [
+            "<phants>"
+          ],
+          "aliases": [
+            "malformed action emission",
+            "malformed_or_empty_actions",
+            "malformed action markup"
+          ],
+          "status": "NEW_unverified",
+          "count": 30,
+          "first_seen": {
+            "global_step": 1,
+            "traj_uid": "rollout:pick_heat_then_place_in_recep_016_e9f597a224:3"
+          }
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "global_step": 1,
+      "n_items": 25,
+      "same": 0,
+      "new_l2": 11,
+      "new_l1": 6,
+      "off": 8,
+      "balanced": true
+    },
+    {
+      "global_step": 2,
+      "n_items": 25,
+      "same": 12,
+      "new_l2": 2,
+      "new_l1": 0,
+      "off": 11,
+      "balanced": true
+    },
+    {
+      "global_step": 3,
+      "n_items": 25,
+      "same": 16,
+      "new_l2": 4,
+      "new_l1": 0,
+      "off": 5,
+      "balanced": true
+    },
+    {
+      "global_step": 4,
+      "n_items": 25,
+      "same": 20,
+      "new_l2": 1,
+      "new_l1": 0,
+      "off": 4,
+      "balanced": true
+    },
+    {
+      "global_step": 5,
+      "n_items": 25,
+      "same": 20,
+      "new_l2": 1,
+      "new_l1": 0,
+      "off": 4,
+      "balanced": true
+    },
+    {
+      "global_step": 6,
+      "n_items": 25,
+      "same": 21,
+      "new_l2": 3,
+      "new_l1": 0,
+      "off": 1,
+      "balanced": true
+    },
+    {
+      "global_step": 7,
+      "n_items": 25,
+      "same": 25,
+      "new_l2": 0,
+      "new_l1": 0,
+      "off": 0,
+      "balanced": true
+    },
+    {
+      "global_step": 8,
+      "n_items": 25,
+      "same": 24,
+      "new_l2": 1,
+      "new_l1": 0,
+      "off": 0,
+      "balanced": true
+    }
+  ]
+}

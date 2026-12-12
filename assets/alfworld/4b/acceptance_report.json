@@ -1,0 +1,79 @@
+{
+ "n": 200,
+ "precision_l1": 0.8081081081081081,
+ "recall_l1": 0.5547309833024119,
+ "dominant_step_pm2": 0.4759036144578313,
+ "dominant_l1_and_step_pm2": 0.37349397590361444,
+ "off_table_abuse_rate": 0.3106060606060606,
+ "empty_errors_on_failure_rate": 0.10377358490566038,
+ "json_fail_rate": 0.0,
+ "per_l1": {
+  "E1": {
+   "tp": 161,
+   "fp": 14,
+   "fn": 19
+  },
+  "E2": {
+   "tp": 52,
+   "fp": 33,
+   "fn": 54
+  },
+  "E3": {
+   "tp": 7,
+   "fp": 6,
+   "fn": 18
+  },
+  "E4": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 5
+  },
+  "E5": {
+   "tp": 4,
+   "fp": 3,
+   "fn": 47
+  },
+  "E6": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 22
+  },
+  "E7": {
+   "tp": 73,
+   "fp": 15,
+   "fn": 63
+  },
+  "E10": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 12
+  }
+ },
+ "gates": {
+  "precision_l1": {
+   "value": 0.8081081081081081,
+   "op": ">=",
+   "threshold": 0.75,
+   "pass": true
+  },
+  "recall_l1": {
+   "value": 0.5547309833024119,
+   "op": ">=",
+   "threshold": 0.5,
+   "pass": true
+  },
+  "dominant_step_pm2": {
+   "value": 0.4759036144578313,
+   "op": ">=",
+   "threshold": 0.6,
+   "pass": false
+  },
+  "off_table_abuse_rate": {
+   "value": 0.3106060606060606,
+   "op": "<=",
+   "threshold": 0.1,
+   "pass": false
+  }
+ },
+ "all_gates_pass": false
+}

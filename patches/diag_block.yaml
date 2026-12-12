@@ -1,0 +1,123 @@
+  diag:  # DIAG-PATCH H5 — FAULT: self-diagnosis-guided terminal credit redistribution (off by default)
+    # Defaults below are the paper's method (Appendix B, Table 3) except for the per-run
+    # values (table/weights paths, lambda0/lambda_warmup, outcome scale), which the stage
+    # scripts set. Keys marked "not used in the paper" are kept for completeness only.
+    enable: False
+    backend: policy_vllm          # policy_vllm = the actor self-diagnoses (paper) | frontier (fixed-judge ablation) | prog_only | dry
+    env_adapter: auto             # auto (resolves to alfworld from env.env_name) | alfworld
+    table_path: null              # frozen error table JSON/YAML; REQUIRED when enable=True
+    weights_path: null            # initial prices from coldstart/fit_beta0.py (level l2 file carries the pricing classes)
+    outcome_max: 10.0             # R_max - R_min of the training reward (10 for ALFWorld)
+    n_samples: 3                  # M diagnoses per trajectory
+    vote_ratio: 0.667             # >= 2 of 3 parsable diagnoses; >= 2 votes per L1 hit
+    require_outcome_agreement: True   # gate: majority of parsable diagnoses report the true outcome
+    temperature: 0.7
+    top_p: 1.0
+    max_completion_tokens: 1024
+    max_prompt_tokens: 16000      # trajectory rendering budget at RL time (the 4B diagnosis-SFT data were rendered at 12288)
+    context_length: 18432         # rollout.max_model_len (20480) >= this + max_completion_tokens (1024)
+    keep_head_steps: 4
+    keep_tail_steps: 6
+    max_errors: 5
+    verify:
+      min_quote_chars: 8          # minimum quote length after whitespace/Unicode normalization
+      max_quote_words: 25
+      case_sensitive: True
+      step_tolerance: 0           # the quote must match the cited step itself
+    prog:                         # rule detectors: allocation weights only (Table 3)
+      weights: {verbatim_retry: 1.0, invalid_action: 0.5, ping_pong_loop: 1.0, timeout_no_commit: 1.0}
+      invalid_action_sources: [format, env]
+      retry_requires_prev_failure: True
+      cycle_periods: [2, 3]
+      min_cycle_repeats: 2
+    score:
+      prog_weight: 0.0            # S = S_llm (rule detectors do not enter the score)
+      llm_weight: 1.0
+      fallback_ema: 0.9           # gate-failure imputation, empty-batch fallback only
+      default_fail_S_llm: 0.5     # gate-failure imputation, used only before any valid failed score exists
+      level: l2                   # l2 = pricing-class error rates (ALFWorld) | l1 = L1 hit indicators (not used on ALFWorld)
+      rate_norm: True             # x_k = n_k / T (level l2)
+      first_error_boost: 1.5      # ONE key for both b (score, Eq. (21)) and b_loc (allocation, Eq. (24))
+    weights:
+      mode: table                 # table | uniform (not used in the paper)
+      online_update: True         # False -> keep the cold-start prices for the whole run ("w/o online pricing")
+    penalty:
+      enable: True                # False with diag.enable=True = diagnosis monitoring only (the "(diag-SFT)" baselines)
+      lambda0: 3.0                # lambda_peak; set per run from T_bar (Table 3)
+      lambda_warmup: 1.0          # lambda_warm; set per run from T_bar (Table 3)
+      warmup_steps: 10            # U_w
+      schedule: cosine            # cosine (paper) | constant (ablation) | ramp (not used in the paper)
+      ramp_low: 0.5               # ramp only
+      ramp_peak_frac: 0.5         # ramp only
+      fail_only: False            # not used in the paper
+      rescue_scale: 0.0           # not used in the paper (0 = off)
+      apply_to_step_rewards: False   # legacy trajectory mode only
+      outcome_gap: 10.0           # Delta R
+      max_ratio_to_outcome_gap: 0.9  # eta
+      enforce_max_ratio: True     # budget cap P = min(lambda_u S, eta * Delta R) (Eq. (23)
+      mode: potential             # potential = conserved step redistribution (paper) | trajectory (legacy broadcast)
+      potential:
+        write_episode_channel: True   # E = R_out - delta_t
+        write_step_channel: True      # Z~ = Z_env - delta_t
+      step_attribution:
+        unlocalizable: trajectory_tail   # no positive weight -> whole budget on the last active step
+        assert_sum_conserved: True       # hard conservation check: sum_t delta_t == P
+    placebo:                      # not used in the paper
+      kind: none                  # none | permute_within_group | permute_batch | uniform
+      uniform_max: 0.5
+      seed: 0
+    frontier:                     # backend=frontier only (fixed-judge ablation)
+      model: null                 # falls back to $OPENAI_MODEL / $OPENAI_BASE_URL / $OPENAI_API_KEY
+      flatten_prompt: False       # False = [system, user] messages, as in the reported fixed-judge run; True = one user turn as in diagnosis SFT
+      num_workers: 32
+      retries: 5
+      timeout: 120
+      temperature: 0.7
+      max_tokens: 1024
+    slope:                        # online price refit (Appendix B.3.5, Table 3)
+      refit_every: 10             # Delta u
+      window_steps: 50            # W
+      min_steps_before_first_fit: 30   # u0
+      min_informative_groups: 20
+      min_events_per_param: 10    # binary: successes >= 10 x fitted classes
+      min_count_active: 30        # >= 30 non-zero records per fitted class
+      ema_old: 0.7                # nu
+      ema_new: 0.3                # 1 - nu
+      rho_start: 1.0              # rho_u = 1 through update 20 ...
+      rho_end: 0.1                # ... then linear decay to 0.1 at update 100
+      rho_warm_steps: 20
+      rho_decay_steps: 80
+      firth: True
+      kendall_tau_thresh: 0.8     # monitoring only
+      kendall_consecutive: 3      # monitoring only
+      sign_flip_policy: freeze_prev   # sign gate: a positive new coefficient keeps the previous value
+      beta_clip: 8.0              # coefficient bounds [-8, 8]
+    table:
+      off_table_rate_thresh: 0.15
+      off_table_consecutive: 3
+      min_pending_items: 20
+      cooldown_steps: 10
+      max_items_per_induction: 200
+      freeze: True                # frozen taxonomy during RL (paper); False enables table growth (not used)
+      allow_new_l1: True
+      max_new_l1_per_run: 1
+      max_new_l2_per_run: 8
+      inductor: none              # frontier | none
+      inductor_model: ""
+      inductor_temperature: 0.0
+      inductor_max_tokens: 4096
+    monitor:                      # logging only
+      window: 20
+      min_points: 8
+      s_drop_ratio: 2.0
+      s_drop_min: 0.20
+      text_shrink_min: 0.20
+      failed_empty_abs: 0.50
+      failed_empty_rise: 0.15
+      json_fail_thresh: 0.05
+      ref_gap_points: 5.0
+      ref_curve_path: null
+      escalate_after: 20
+      escalate_action: log        # log (paper) | pause_penalty
+    dump_dir: null                # null -> $trainer.default_local_dir/diag
+    dump_records: True

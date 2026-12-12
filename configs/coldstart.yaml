@@ -1,0 +1,38 @@
+# Cold-start TEACHER config for ALFWorld (Stage 1 only; paper Sec. 2.2, Appendices B.1, C.3).
+#
+# The teacher model is GPT-5.6 Sol, at temperature 0, in two roles:
+#   analysts  diagnoses every cold-start trajectory once (coldstart/frontier_diagnose.py;
+#             single-analyst mode)
+#   reviewer  runs both taxonomy-induction passes, growth and assignment
+#             (coldstart/converge_table.py)
+# The anti-hallucination gate is the program's quote check (diagnosis/verify.py), not a
+# second model. Stage 2 (RL) never calls a teacher: the policy diagnoses its own trajectories.
+#
+# Environment variables (expanded by coldstart/common.py; the value after ":-" is the
+# default, used when the variable is unset or empty):
+#   OPENAI_API_KEY    API key (required; never stored in the repository)
+#   OPENAI_MODEL      teacher model id, default gpt-5.6-sol
+#   OPENAI_BASE_URL   OpenAI-compatible endpoint, default https://api.openai.com/v1
+#   INDUCTOR_MODEL / INDUCTOR_BASE_URL / INDUCTOR_API_KEY   optional, reviewer role only;
+#                     scripts/alfworld/stage1_coldstart.sh sets them from OPENAI_* when unset
+#
+# GPT-5.x models accept `temperature` only with reasoning effort "none", so both entries
+# send reasoning_effort "none". Prices are 0, so --budget-usd never trips; enter the
+# endpoint's per-million-token prices to enable that guard.
+analysts:
+  - {name: A, model: "${OPENAI_MODEL:-gpt-5.6-sol}",
+     base_url: "${OPENAI_BASE_URL:-https://api.openai.com/v1}", api_key: "${OPENAI_API_KEY}",
+     price_in_per_m: 0, price_out_per_m: 0, rpm: 120, temperature: 0.0,
+     extra_body: {reasoning_effort: "none"},
+     max_completion_tokens: 12288, timeout: 300, call_timeout: 300, retries: 6}
+
+# Optional ordered fallbacks (same schema) retried on error / unparseable JSON.
+# Empty = single-analyst mode (paper).
+fallbacks: []
+
+reviewer:
+  {name: R, model: "${INDUCTOR_MODEL:-gpt-5.6-sol}",
+   base_url: "${INDUCTOR_BASE_URL:-https://api.openai.com/v1}", api_key: "${INDUCTOR_API_KEY}",
+   price_in_per_m: 0, price_out_per_m: 0, rpm: 120, temperature: 0.0,
+   extra_body: {reasoning_effort: "none"},
+   max_completion_tokens: 8192, timeout: 300, call_timeout: 300, retries: 6}

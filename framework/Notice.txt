@@ -1,0 +1,18 @@
+This project includes code from the verl project.
+
+Copyright 2023-2024 Bytedance Ltd. and/or its affiliates 
+
+Additional modifications and contributions:
+
+Copyright 2025 Nanyang Technological University (NTU), Singapore and the verl-agent (GiGPO) team.
+
+Further modifications by the authors of an upstream agentic-RL framework (MIT License, see
+LICENSE); their name is withheld for anonymous review and will be restored in the public
+release.
+
+The vendored ALFWorld interface under
+agent_system/environments/env_package/alfworld/ includes code from ALFWorld,
+Copyright (c) 2020 Mohit Shridhar and others, MIT License (see
+agent_system/environments/env_package/alfworld/alfworld/LICENSE).
+
+Trimmed and renamed for this anonymous release (see README.md, "What was changed").
